@@ -26,8 +26,8 @@ p { margin: 0 0 14px; }
 .hero h1 { font-size: var(--t-xxl); line-height: 1.2; max-width: 900px; margin: 0 auto 22px; }
 .authors { font-size: var(--t-l); line-height: 1.7; max-width: 860px; margin: 0 auto 6px; }
 .authors .author-block { white-space: nowrap; }
-.authors a { color: var(--text); }
-.authors a:hover { color: var(--accent); text-decoration: none; }
+.authors a { color: var(--accent); text-decoration: none; }
+.authors a:hover, .authors a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .authors sup, .affils sup { font-size: 0.65em; margin-left: 1px; }
 .affils { font-size: var(--t-m); color: var(--text-2); margin-bottom: 4px; }
 .affils .affil { margin: 0 10px; white-space: nowrap; display: inline-block; }
