@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeMémoire: Memory-Conditioned JEPA World Models for Planning in Changing Worlds</title>
+<meta name="description" content="LeMémoire is a JEPA world model that adapts to dynamics shifts from a memory of its own transitions, without changing any weight.">
+<meta name="keywords" content="LeMémoire, JEPA, world models, planning, memory, dynamics shift, model-predictive control, ShiftedWorlds">
+<meta name="author" content="Sadman Rakib Pinon, Adamo Orsini, Linlian Jiang, Zhixiang Chi, Jacob Kingi, Yang Wang, Xinxin Zuo">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LeMémoire: Memory-Conditioned JEPA World Models for Planning in Changing Worlds">
+<meta property="og:description" content="LeMémoire is a JEPA world model that adapts to dynamics shifts from a memory of its own transitions, without changing any weight.">
+<meta property="og:url" content="https://sadmanpinon.github.io/lememoire/">
+<meta property="og:image" content="https://sadmanpinon.github.io/lememoire/static/images/worlds/world_inertia_x01_poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeMémoire: Memory-Conditioned JEPA World Models for Planning in Changing Worlds">
+<meta name="twitter:description" content="LeMémoire is a JEPA world model that adapts to dynamics shifts from a memory of its own transitions, without changing any weight.">
+<meta name="twitter:image" content="https://sadmanpinon.github.io/lememoire/static/images/worlds/world_inertia_x01_poster.jpg">
+<meta name="citation_title" content="LeMémoire: Memory-Conditioned JEPA World Models for Planning in Changing Worlds">
+<meta name="citation_author" content="Pinon, Sadman Rakib">
+<meta name="citation_author" content="Orsini, Adamo">
+<meta name="citation_author" content="Jiang, Linlian">
+<meta name="citation_author" content="Chi, Zhixiang">
+<meta name="citation_author" content="Kingi, Jacob">
+<meta name="citation_author" content="Wang, Yang">
+<meta name="citation_author" content="Zuo, Xinxin">
+<meta name="citation_publication_date" content="2026">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="static/css/fonts.css">
+<link rel="stylesheet" href="static/css/site.css">
+<script defer src="static/js/site.js"></script>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="wrap">
+<h1>LeMémoire: Memory-Conditioned JEPA World Models for Planning in Changing Worlds</h1>
+            <div class="authors">
+              <span class="author-block"><a href="https://srpinon.com" target="_blank">Sadman Rakib Pinon</a><sup>1,2</sup>,</span>
+              <span class="author-block"><a href="https://adamoorsini.com" target="_blank">Adamo Orsini</a><sup>1,2</sup>,</span>
+              <span class="author-block"><a href="https://linlianjiang.github.io" target="_blank">Linlian Jiang</a><sup>1,2</sup>,</span>
+              <span class="author-block"><a href="https://www.linkedin.com/in/zhixiang-chi-51441a8a/" target="_blank">Zhixiang Chi</a><sup>3</sup>,</span>
+              <span class="author-block"><a href="https://www.linkedin.com/in/jacob-kingi-664948167/" target="_blank">Jacob Kingi</a><sup>1,2</sup>,</span>
+              <span class="author-block"><a href="https://mila.quebec/en/directory/yang-wang" target="_blank">Yang Wang</a><sup>1,2&dagger;</sup>,</span>
+              <span class="author-block"><a href="https://www.concordia.ca/faculty/xinxin-zuo.html" target="_blank">Xinxin Zuo</a><sup>1&dagger;</sup></span>
+            </div>
+            <div class="affils">
+              <span class="affil"><sup>1</sup>Concordia University</span>
+              <span class="affil"><sup>2</sup>Mila &ndash; Quebec AI Institute</span>
+              <span class="affil"><sup>3</sup>University of Toronto</span>
+            </div>
+            <div class="corr-note"><sup>&dagger;</sup>Corresponding authors</div>
+            <div class="logo-row">
+              <span class="logo-card"><img src="static/images/logos/concordia.svg" alt="Concordia University" loading="lazy"></span>
+              <span class="logo-card"><img src="static/images/logos/mila_black_160.png" alt="Mila - Quebec AI Institute" loading="lazy"></span>
+              <span class="logo-card"><img src="static/images/logos/uoft.svg" alt="University of Toronto" loading="lazy"></span>
+            </div>
+<div class="links">
+<span class="btn" aria-disabled="true">arXiv (coming soon)</span>
+<a class="btn" href="#video">Video</a>
+<span class="btn" aria-disabled="true">Code (coming soon)</span>
+</div>
+<p class="code-note">Code coming soon.</p>
+</div>
+</header>
+
+<section id="teaser">
+<div class="wrap">
+<p class="teaser-title">One recorded sequence of pushes, replayed in four worlds</p>
+<div class="worlds sync-group">
+<div class="card world-card"><video src="static/videos/worlds/world_default.mp4" poster="static/images/worlds/world_default_poster.jpg" muted playsinline preload="none" aria-label="training world"></video><div class="world-name">training world</div><div class="world-note">as in training</div></div>
+<div class="card world-card"><video src="static/videos/worlds/world_cmd_rot30.mp4" poster="static/images/worlds/world_cmd_rot30_poster.jpg" muted playsinline preload="none" aria-label="commands rotated 30°"></video><div class="world-name">commands rotated 30°</div><div class="world-note">within the training range</div></div>
+<div class="card world-card"><video src="static/videos/worlds/world_kv_x25.mp4" poster="static/images/worlds/world_kv_x25_poster.jpg" muted playsinline preload="none" aria-label="pusher moves 2.5× farther"></video><div class="world-name">pusher moves 2.5× farther</div><div class="world-note">never trained</div></div>
+<div class="card world-card"><video src="static/videos/worlds/world_inertia_x01.mp4" poster="static/images/worlds/world_inertia_x01_poster.jpg" muted playsinline preload="none" aria-label="block turns 10× more easily"></video><div class="world-name">block turns 10× more easily</div><div class="world-note">never trained</div></div>
+</div>
+<p class="cap narrow center">One recorded sequence of pushes, replayed unchanged in four PushT worlds: the training world, commands rotated 30°, a pusher that moves 2.5 times farther and a block that turns 10 times more easily. The first frames look the same, but the block ends in four different places.</p>
+</div>
+</section>
+
+<section id="abstract">
+<div class="wrap narrow">
+<h2>Abstract</h2>
+<p>JEPA world models plan by predicting the consequences of actions in a learned latent space. However, the dynamics of an environment often depend on factors the agent cannot observe, such as friction or the response of its actuators. Because these models predict from only a few recent frames, they cannot distinguish environments that differ only in these factors, and their plans degrade under dynamics shifts. We propose LeMémoire, a JEPA world model that plans by conditioning its predictor on a memory of every transition it has executed in its current world, kept across episodes. As the agent acts, the memory stores each action together with the outcome it produced. From these transitions the model reads a dynamics code, which conditions its predictions of the effects of its next actions. At test time, the model adapts by writing its transitions into its memory, without accessing the hidden factors or changing any weight. In three environments, memory raises planning success under dynamics shifts outside the training range above that of the same model trained on the same data without memory. On PushT, it raises out-of-range success from 50% to 72% and success under unseen dynamics by 18 points, and it significantly outperforms test-time training out of range and under combined shifts in 11 of 12 paired comparisons across environments and backbones. A history encoder limited to the current episode recovers less than half of the gain, so the gain comes from the experience kept across episodes. A JEPA world model can thus adapt to dynamics shifts from a memory of its own transitions.</p>
+</div>
+</section>
+
+<section id="method">
+<div class="wrap">
+<h2>Method</h2>
+<div class="method-grid">
+<figure class="fig" style="margin:0"><img class="zoom" src="static/images/fig2_overview_8b445424.png" alt="Overview of LeMémoire. (a) Training on many worlds with a memory, a reader and a predictor. (b) Test in one world, where the agent writes every executed transition into the memory." loading="lazy">
+<figcaption class="cap"><b>Overview of LeMémoire.</b> (a) Training on many worlds. The frozen encoder <i>E</i> maps frames to latent states <i>z</i>. The memory <i>M</i> holds earlier transitions from the same world. Each row stores three latent states, their actions, the next latent state and its surprise <i>s<sub>i</sub></i> (the error of the default-world predictor <i>P</i><sub>0</sub>). The reader <i>R</i> maps <i>M</i> to a dynamics code <i>ê</i>, which conditions the predictor <i>P</i> (<i>ℒ</i><sub>pred</sub>). Optionally, where the training worlds expose their dynamics parameters <i>ξ</i>, a teacher code <i>t</i>(<i>ξ</i>) also trains <i>P</i> (<i>ℒ</i><sub>T</sub>) and is the target of <i>ê</i> (<i>ℒ</i><sub>match</sub>, sg: stop-gradient). (b) Test in one world: <i>ξ</i> is unknown and no weights change. The agent writes every executed transition into <i>M</i>, which persists across episodes, and reads an updated <i>ê</i> before every plan with <i>P</i>(· | <i>ê</i>).</figcaption></figure>
+<figure style="margin:0"><div class="card"><video class="clip zoom" src="static/videos/method.mp4" poster="static/images/method_poster.jpg" muted loop playsinline preload="none"></video></div>
+<figcaption class="cap">The agent writes every executed transition into its memory, together with the surprise of the default-world predictor. The reader maps the memory to a dynamics code, which conditions the predictor. The memory persists across episodes, and no weight changes at test time.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="results">
+<div class="wrap">
+<h2>Results</h2>
+<p class="narrow">We add LeMémoire to two JEPA world models, LeWM and temporal straightening (TS), and evaluate it on ShiftedWorlds: 82 test conditions in PushT, Reacher and OGBench-Cube. They fall into four groups: in range (including the default world), out of range, unseen dynamics and combinations of several changes.</p>
+<figure class="clip-wide" style="margin-top:22px"><div class="card"><video class="clip zoom" src="static/videos/shiftedworlds.mp4" poster="static/images/shiftedworlds_poster.jpg" muted loop playsinline preload="none"></video></div>
+<figcaption class="cap center">One action sequence per environment, replayed in all 82 test conditions of ShiftedWorlds.</figcaption></figure>
+</div>
+</section>
+
+<section id="examples">
+<div class="wrap">
+<div class="demo" id="demo">
+<div class="tabs-row"><div class="env-tabs" role="tablist"><button class="env-tab" role="tab" data-env="PushT">PushT</button><button class="env-tab" role="tab" data-env="Reacher">Reacher</button><button class="env-tab" role="tab" data-env="Cube">Cube</button></div></div>
+<div class="env-panel" data-env="PushT">
+<div class="chips" role="tablist">
+<button class="chip" role="tab" data-world="pusht_inertia">block inertia ×0.1</button>
+<button class="chip" role="tab" data-world="pusht_kv">pusher gain ×2.5</button>
+<button class="chip" role="tab" data-world="pusht_fric">friction 2.0</button>
+</div>
+<div class="world" data-world="pusht_inertia" role="tabpanel">
+<p class="world-sub">block inertia ×0.1 · never trained (training: ×0.3 to ×3)</p>
+<div class="arms sync-group">
+<figure class="arm "><figcaption class="arm-label">Fine-tuned backbone<span class="arm-sub">the same model trained on the same worlds without memory</span></figcaption>
+<video class="sync" src="static/videos/demo/pusht_inertia_control.mp4" poster="static/images/demo/pusht_inertia_control_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge fail">&#10005; fails (50 steps)</div>
+</figure>
+<figure class="arm "><figcaption class="arm-label">Test-time training<span class="arm-sub">AdaJEPA, which updates the weights while acting</span></figcaption>
+<video class="sync" src="static/videos/demo/pusht_inertia_ada.mp4" poster="static/images/demo/pusht_inertia_ada_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge fail">&#10005; fails (50 steps)</div>
+</figure>
+<figure class="arm ours"><figcaption class="arm-label">Ours (memory)<span class="arm-sub">reads a dynamics code from a memory of its own transitions, without weight updates</span></figcaption>
+<video class="sync" src="static/videos/demo/pusht_inertia_ours.mp4" poster="static/images/demo/pusht_inertia_ours_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge ok">&#10003; succeeds at step 24</div>
+</figure>
+</div>
+<p class="world-cap">Without memory and with test-time training, the plans over-rotate the T. With memory, the T lands in place.</p>
+</div>
+<div class="world" data-world="pusht_kv" role="tabpanel">
+<p class="world-sub">pusher gain ×2.5 · never trained (training: ×0.6 to ×1.6)</p>
+<div class="arms sync-group">
+<figure class="arm "><figcaption class="arm-label">Fine-tuned backbone<span class="arm-sub">the same model trained on the same worlds without memory</span></figcaption>
+<video class="sync" src="static/videos/demo/pusht_kv_control.mp4" poster="static/images/demo/pusht_kv_control_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge fail">&#10005; fails (50 steps)</div>
+</figure>
+<figure class="arm "><figcaption class="arm-label">Test-time training<span class="arm-sub">AdaJEPA, which updates the weights while acting</span></figcaption>
+<video class="sync" src="static/videos/demo/pusht_kv_ada.mp4" poster="static/images/demo/pusht_kv_ada_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge fail">&#10005; fails (50 steps)</div>
+</figure>
+<figure class="arm ours"><figcaption class="arm-label">Ours (memory)<span class="arm-sub">reads a dynamics code from a memory of its own transitions, without weight updates</span></figcaption>
+<video class="sync" src="static/videos/demo/pusht_kv_ours.mp4" poster="static/images/demo/pusht_kv_ours_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge ok">&#10003; succeeds at step 24</div>
+</figure>
+</div>
+<p class="world-cap">Without memory, every push overshoots. With memory, the agent scales its pushes and lines the T up.</p>
+</div>
+<div class="world" data-world="pusht_fric" role="tabpanel">
+<p class="world-sub">block and pusher friction 2.0 · never trained (training: 0 to 0.75)</p>
+<div class="arms sync-group">
+<figure class="arm "><figcaption class="arm-label">Fine-tuned backbone<span class="arm-sub">the same model trained on the same worlds without memory</span></figcaption>
+<video class="sync" src="static/videos/demo/pusht_fric_control.mp4" poster="static/images/demo/pusht_fric_control_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge fail">&#10005; fails (50 steps)</div>
+</figure>
+<figure class="arm "><figcaption class="arm-label">Test-time training<span class="arm-sub">AdaJEPA, which updates the weights while acting</span></figcaption>
+<video class="sync" src="static/videos/demo/pusht_fric_ada.mp4" poster="static/images/demo/pusht_fric_ada_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge fail">&#10005; fails (50 steps)</div>
+</figure>
+<figure class="arm ours"><figcaption class="arm-label">Ours (memory)<span class="arm-sub">reads a dynamics code from a memory of its own transitions, without weight updates</span></figcaption>
+<video class="sync" src="static/videos/demo/pusht_fric_ours.mp4" poster="static/images/demo/pusht_fric_ours_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge ok">&#10003; succeeds at step 25</div>
+</figure>
+</div>
+<p class="world-cap">With memory, the T reaches the goal at step 25. Without memory and with test-time training, it misses the goal in all 50 steps.</p>
+</div>
+<div class="bars" aria-label="PushT: Out of range, LeWM backbone, 150 test episodes per world: fine-tuned backbone 50.3%, test-time training 48.8%, ours 72.3%"><p class="bars-head">Out of range, LeWM backbone, 150 test episodes per world</p>
+<div class="bar-row"><span class="bar-name">fine-tuned backbone</span><span class="bar-track"><span class="bar base" style="width:50.3%"></span></span><span class="bar-val">50.3%</span></div>
+<div class="bar-row"><span class="bar-name">test-time training</span><span class="bar-track"><span class="bar base" style="width:48.8%"></span></span><span class="bar-val">48.8%</span></div>
+<div class="bar-row"><span class="bar-name ours">ours</span><span class="bar-track"><span class="bar ours" style="width:72.3%"></span></span><span class="bar-val ours">72.3%</span></div>
+</div>
+</div>
+<div class="env-panel" data-env="Reacher">
+<div class="chips" role="tablist">
+<button class="chip" role="tab" data-world="reacher_a">actuator gear ×4 · episode A</button>
+<button class="chip" role="tab" data-world="reacher_b">actuator gear ×4 · episode B</button>
+</div>
+<div class="world" data-world="reacher_a" role="tabpanel">
+<p class="world-sub">actuator gear ×4 · never trained (training: ×0.4 to ×2)</p>
+<div class="arms sync-group">
+<figure class="arm "><figcaption class="arm-label">Fine-tuned backbone<span class="arm-sub">the same model trained on the same worlds without memory</span></figcaption>
+<video class="sync" src="static/videos/demo/reacher_a_control.mp4" poster="static/images/demo/reacher_a_control_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge fail">&#10005; fails (50 steps)</div>
+</figure>
+<figure class="arm "><figcaption class="arm-label">Test-time training<span class="arm-sub">AdaJEPA, which updates the weights while acting</span></figcaption>
+<video class="sync" src="static/videos/demo/reacher_a_ada.mp4" poster="static/images/demo/reacher_a_ada_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge fail">&#10005; fails (50 steps)</div>
+</figure>
+<figure class="arm ours"><figcaption class="arm-label">Ours (memory)<span class="arm-sub">reads a dynamics code from a memory of its own transitions, without weight updates</span></figcaption>
+<video class="sync" src="static/videos/demo/reacher_a_ours.mp4" poster="static/images/demo/reacher_a_ours_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge ok">&#10003; succeeds at step 8</div>
+</figure>
+</div>
+<p class="world-cap">Without memory, the arm swings past the target. With memory, it reaches it.</p>
+</div>
+<div class="world" data-world="reacher_b" role="tabpanel">
+<p class="world-sub">actuator gear ×4 · never trained (training: ×0.4 to ×2)</p>
+<div class="arms sync-group">
+<figure class="arm "><figcaption class="arm-label">Fine-tuned backbone<span class="arm-sub">the same model trained on the same worlds without memory</span></figcaption>
+<video class="sync" src="static/videos/demo/reacher_b_control.mp4" poster="static/images/demo/reacher_b_control_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge fail">&#10005; fails (50 steps)</div>
+</figure>
+<figure class="arm "><figcaption class="arm-label">Test-time training<span class="arm-sub">AdaJEPA, which updates the weights while acting</span></figcaption>
+<video class="sync" src="static/videos/demo/reacher_b_ada.mp4" poster="static/images/demo/reacher_b_ada_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge fail">&#10005; fails (50 steps)</div>
+</figure>
+<figure class="arm ours"><figcaption class="arm-label">Ours (memory)<span class="arm-sub">reads a dynamics code from a memory of its own transitions, without weight updates</span></figcaption>
+<video class="sync" src="static/videos/demo/reacher_b_ours.mp4" poster="static/images/demo/reacher_b_ours_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge ok">&#10003; succeeds at step 25</div>
+</figure>
+</div>
+<p class="world-cap">A second episode in the same world. With memory, the arm reaches the target at step 25.</p>
+</div>
+<div class="bars" aria-label="Reacher: Out of range, LeWM backbone, 150 test episodes per world: fine-tuned backbone 18.3%, test-time training 15.3%, ours 28.9%"><p class="bars-head">Out of range, LeWM backbone, 150 test episodes per world</p>
+<div class="bar-row"><span class="bar-name">fine-tuned backbone</span><span class="bar-track"><span class="bar base" style="width:18.3%"></span></span><span class="bar-val">18.3%</span></div>
+<div class="bar-row"><span class="bar-name">test-time training</span><span class="bar-track"><span class="bar base" style="width:15.3%"></span></span><span class="bar-val">15.3%</span></div>
+<div class="bar-row"><span class="bar-name ours">ours</span><span class="bar-track"><span class="bar ours" style="width:28.9%"></span></span><span class="bar-val ours">28.9%</span></div>
+</div>
+</div>
+<div class="env-panel" data-env="Cube">
+<div class="chips" role="tablist">
+<button class="chip" role="tab" data-world="cube">commands rotated 56.25°</button>
+</div>
+<div class="world" data-world="cube" role="tabpanel">
+<p class="world-sub">command rotation 56.25° · never trained (training: ±45°)</p>
+<div class="arms sync-group two">
+<figure class="arm "><figcaption class="arm-label">Fine-tuned backbone<span class="arm-sub">the same model trained on the same worlds without memory</span></figcaption>
+<video class="sync" src="static/videos/demo/cube_control.mp4" poster="static/images/demo/cube_control_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge fail">&#10005; fails (50 steps)</div>
+</figure>
+<figure class="arm ours"><figcaption class="arm-label">Ours (memory)<span class="arm-sub">reads a dynamics code from a memory of its own transitions, without weight updates</span></figcaption>
+<video class="sync" src="static/videos/demo/cube_ours.mp4" poster="static/images/demo/cube_ours_poster.jpg" muted playsinline preload="none"></video>
+<div class="badge ok">&#10003; succeeds at step 21</div>
+</figure>
+</div>
+<p class="world-cap">Without memory, the arm pushes the cube the wrong way. With memory, it brings the cube to the goal.</p>
+</div>
+<div class="bars" aria-label="Cube: Out of range, TS backbone, 150 test episodes per world: fine-tuned backbone 70.7%, ours 77.7%"><p class="bars-head">Out of range, TS backbone, 150 test episodes per world</p>
+<div class="bar-row"><span class="bar-name">fine-tuned backbone</span><span class="bar-track"><span class="bar base" style="width:70.7%"></span></span><span class="bar-val">70.7%</span></div>
+<div class="bar-row"><span class="bar-name ours">ours</span><span class="bar-track"><span class="bar ours" style="width:77.7%"></span></span><span class="bar-val ours">77.7%</span></div>
+</div>
+</div>
+<p class="block-cap">Each example is a test episode in which ours succeeds within half the step budget and the other methods fail. The examples are chosen by this rule, so the success rates are in the bars and in the table below, not in the clips.</p>
+</div>
+</div>
+</section>
+
+<section id="table">
+<div class="wrap">
+<h3>Planning success (%) in changed worlds</h3>
+<div class="t1 bb-lewm">
+<div class="t1-controls">
+<div class="env-tabs" role="tablist"><button class="env-tab" role="tab" data-env="PushT">PushT</button><button class="env-tab" role="tab" data-env="Reacher">Reacher</button><button class="env-tab" role="tab" data-env="Cube">Cube</button></div>
+<div class="seg" role="group" aria-label="Backbone"><button data-bb="lewm" aria-pressed="true">LeWM backbone</button><button data-bb="ts" aria-pressed="false">TS backbone</button></div>
+</div>
+<p class="t1-note">PLDM and GCBC sit outside the two backbone groups of the paper's table and appear in both views. Bold and underline rank all nine columns of the paper's table.</p>
+<div class="t1-scroll">
+<div class="t1-env" data-env="PushT">
+<table class="t1-table">
+<thead><tr><th class="grp">Test group</th><th class="c-none">PLDM</th><th class="c-none">GCBC</th><th class="c-lewm">LeWM</th><th class="c-lewm">AdaJEPA</th><th class="c-lewm">PhysiCal<wbr>World</th><th class="c-lewm ours">Ours</th><th class="c-ts">TS</th><th class="c-ts">AdaJEPA</th><th class="c-ts ours">Ours</th></tr></thead>
+<tbody>
+<tr><th class="grp" scope="row">In range</th><td class="c-none" data-col="PLDM">61.8<span class="sd"> &plusmn; 1.8</span></td><td class="c-none" data-col="GCBC">74.0<span class="sd"> &plusmn; 7.7</span></td><td class="c-lewm" data-col="LeWM">64.9<span class="sd"> &plusmn; 2.9</span></td><td class="c-lewm" data-col="AdaJEPA_LeWM">55.0<span class="sd"> &plusmn; 1.9</span></td><td class="c-lewm" data-col="PhysiCalWorld">82.2<span class="sd"> &plusmn; 4.7</span></td><td class="c-lewm shade ours" data-col="Ours_LeWM"><strong>86.3</strong><span class="sd"> &plusmn; 1.3</span></td><td class="c-ts" data-col="TS">80.7<span class="sd"> &plusmn; 1.9</span></td><td class="c-ts" data-col="AdaJEPA_TS">64.5<span class="sd"> &plusmn; 4.2</span></td><td class="c-ts shade ours" data-col="Ours_TS"><u>83.0</u><span class="sd"> &plusmn; 2.7</span></td></tr>
+<tr><th class="grp" scope="row">Out of range</th><td class="c-none" data-col="PLDM">51.7<span class="sd"> &plusmn; 3.0</span></td><td class="c-none" data-col="GCBC">62.3<span class="sd"> &plusmn; 6.2</span></td><td class="c-lewm" data-col="LeWM">54.3<span class="sd"> &plusmn; 2.7</span></td><td class="c-lewm" data-col="AdaJEPA_LeWM">48.8<span class="sd"> &plusmn; 0.4</span></td><td class="c-lewm" data-col="PhysiCalWorld">66.4<span class="sd"> &plusmn; 2.1</span></td><td class="c-lewm shade ours" data-col="Ours_LeWM"><strong>72.3</strong><span class="sd"> &plusmn; 3.2</span></td><td class="c-ts" data-col="TS">66.2<span class="sd"> &plusmn; 2.4</span></td><td class="c-ts" data-col="AdaJEPA_TS">54.5<span class="sd"> &plusmn; 1.6</span></td><td class="c-ts shade ours" data-col="Ours_TS"><u>66.9</u><span class="sd"> &plusmn; 3.3</span></td></tr>
+<tr><th class="grp" scope="row">Unseen dynamics</th><td class="c-none" data-col="PLDM">71.5<span class="sd"> &plusmn; 1.0</span></td><td class="c-none" data-col="GCBC">74.3<span class="sd"> &plusmn; 9.0</span></td><td class="c-lewm" data-col="LeWM">76.5<span class="sd"> &plusmn; 2.3</span></td><td class="c-lewm" data-col="AdaJEPA_LeWM">65.0<span class="sd"> &plusmn; 2.0</span></td><td class="c-lewm" data-col="PhysiCalWorld"><u>80.0</u><span class="sd"> &plusmn; 6.9</span></td><td class="c-lewm shade ours" data-col="Ours_LeWM"><strong>84.5</strong><span class="sd"> &plusmn; 5.7</span></td><td class="c-ts" data-col="TS">75.2<span class="sd"> &plusmn; 6.8</span></td><td class="c-ts" data-col="AdaJEPA_TS">63.5<span class="sd"> &plusmn; 6.1</span></td><td class="c-ts shade ours" data-col="Ours_TS">78.7<span class="sd"> &plusmn; 3.1</span></td></tr>
+<tr><th class="grp" scope="row">Combinations</th><td class="c-none" data-col="PLDM">30.8<span class="sd"> &plusmn; 2.0</span></td><td class="c-none" data-col="GCBC">27.7<span class="sd"> &plusmn; 3.0</span></td><td class="c-lewm" data-col="LeWM">32.7<span class="sd"> &plusmn; 2.3</span></td><td class="c-lewm" data-col="AdaJEPA_LeWM">30.0<span class="sd"> &plusmn; 1.0</span></td><td class="c-lewm" data-col="PhysiCalWorld">37.2<span class="sd"> &plusmn; 0.8</span></td><td class="c-lewm shade ours" data-col="Ours_LeWM"><strong>53.2</strong><span class="sd"> &plusmn; 1.8</span></td><td class="c-ts shade" data-col="TS"><u>51.8</u><span class="sd"> &plusmn; 2.7</span></td><td class="c-ts" data-col="AdaJEPA_TS">43.4<span class="sd"> &plusmn; 1.7</span></td><td class="c-ts shade ours" data-col="Ours_TS"><u>51.8</u><span class="sd"> &plusmn; 3.3</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="t1-env" data-env="Reacher">
+<table class="t1-table">
+<thead><tr><th class="grp">Test group</th><th class="c-none">PLDM</th><th class="c-none">GCBC</th><th class="c-lewm">LeWM</th><th class="c-lewm">AdaJEPA</th><th class="c-lewm">PhysiCal<wbr>World</th><th class="c-lewm ours">Ours</th><th class="c-ts">TS</th><th class="c-ts">AdaJEPA</th><th class="c-ts ours">Ours</th></tr></thead>
+<tbody>
+<tr><th class="grp" scope="row">In range</th><td class="c-none" data-col="PLDM">56.4<span class="sd"> &plusmn; 4.1</span></td><td class="c-none" data-col="GCBC">&mdash;&Dagger;</td><td class="c-lewm" data-col="LeWM">50.3<span class="sd"> &plusmn; 3.8</span></td><td class="c-lewm" data-col="AdaJEPA_LeWM">51.9<span class="sd"> &plusmn; 3.6</span></td><td class="c-lewm" data-col="PhysiCalWorld">54.4<span class="sd"> &plusmn; 3.2</span></td><td class="c-lewm shade ours" data-col="Ours_LeWM"><u>80.5</u><span class="sd"> &plusmn; 4.4</span></td><td class="c-ts" data-col="TS">66.4<span class="sd"> &plusmn; 1.7</span></td><td class="c-ts" data-col="AdaJEPA_TS">79.1<span class="sd"> &plusmn; 3.2</span></td><td class="c-ts shade ours" data-col="Ours_TS"><strong>87.2</strong><span class="sd"> &plusmn; 2.2</span></td></tr>
+<tr><th class="grp" scope="row">Out of range</th><td class="c-none" data-col="PLDM">11.4<span class="sd"> &plusmn; 2.2</span></td><td class="c-none" data-col="GCBC">&mdash;&Dagger;</td><td class="c-lewm" data-col="LeWM">11.9<span class="sd"> &plusmn; 3.6</span></td><td class="c-lewm" data-col="AdaJEPA_LeWM">15.3<span class="sd"> &plusmn; 1.4</span></td><td class="c-lewm" data-col="PhysiCalWorld">15.0<span class="sd"> &plusmn; 5.1</span></td><td class="c-lewm shade ours" data-col="Ours_LeWM">28.9<span class="sd"> &plusmn; 5.5</span></td><td class="c-ts" data-col="TS"><u>35.0</u><span class="sd"> &plusmn; 4.2</span></td><td class="c-ts" data-col="AdaJEPA_TS">22.7<span class="sd"> &plusmn; 2.9</span></td><td class="c-ts shade ours" data-col="Ours_TS"><strong>62.3</strong><span class="sd"> &plusmn; 1.2</span></td></tr>
+<tr><th class="grp" scope="row">Unseen dynamics</th><td class="c-none" data-col="PLDM">18.0<span class="sd"> &plusmn; 2.6</span></td><td class="c-none" data-col="GCBC">&mdash;</td><td class="c-lewm" data-col="LeWM">14.9<span class="sd"> &plusmn; 1.1</span></td><td class="c-lewm" data-col="AdaJEPA_LeWM">14.7<span class="sd"> &plusmn; 2.5</span></td><td class="c-lewm" data-col="PhysiCalWorld">16.1<span class="sd"> &plusmn; 3.6</span></td><td class="c-lewm shade ours" data-col="Ours_LeWM"><u>35.7</u><span class="sd"> &plusmn; 1.9</span></td><td class="c-ts" data-col="TS">18.3<span class="sd"> &plusmn; 1.5</span></td><td class="c-ts" data-col="AdaJEPA_TS">28.2<span class="sd"> &plusmn; 2.4</span></td><td class="c-ts shade ours" data-col="Ours_TS"><strong>38.1</strong><span class="sd"> &plusmn; 5.4</span></td></tr>
+<tr><th class="grp" scope="row">Combinations</th><td class="c-none" data-col="PLDM">23.7<span class="sd"> &plusmn; 4.4</span></td><td class="c-none" data-col="GCBC">&mdash;&Dagger;</td><td class="c-lewm" data-col="LeWM">27.7<span class="sd"> &plusmn; 4.5</span></td><td class="c-lewm" data-col="AdaJEPA_LeWM">36.8<span class="sd"> &plusmn; 6.3</span></td><td class="c-lewm" data-col="PhysiCalWorld">33.2<span class="sd"> &plusmn; 6.3</span></td><td class="c-lewm shade ours" data-col="Ours_LeWM">39.7<span class="sd"> &plusmn; 9.1</span></td><td class="c-ts" data-col="TS"><u>56.8</u><span class="sd"> &plusmn; 3.7</span></td><td class="c-ts" data-col="AdaJEPA_TS">22.0<span class="sd"> &plusmn; 4.8</span></td><td class="c-ts shade ours" data-col="Ours_TS"><strong>65.3</strong><span class="sd"> &plusmn; 1.6</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="t1-env" data-env="Cube">
+<table class="t1-table">
+<thead><tr><th class="grp">Test group</th><th class="c-none">PLDM</th><th class="c-none">GCBC</th><th class="c-lewm">LeWM</th><th class="c-lewm">AdaJEPA</th><th class="c-lewm">PhysiCal<wbr>World</th><th class="c-lewm ours">Ours</th><th class="c-ts">TS</th><th class="c-ts">AdaJEPA</th><th class="c-ts ours">Ours</th></tr></thead>
+<tbody>
+<tr><th class="grp" scope="row">In range</th><td class="c-none" data-col="PLDM">64.8<span class="sd"> &plusmn; 4.3</span></td><td class="c-none" data-col="GCBC"><strong>93.9</strong><span class="sd"> &plusmn; 1.9</span></td><td class="c-lewm" data-col="LeWM">71.4<span class="sd"> &plusmn; 4.2</span></td><td class="c-lewm shade" data-col="AdaJEPA_LeWM">87.4<span class="sd"> &plusmn; 3.3</span></td><td class="c-lewm" data-col="PhysiCalWorld">86.1<span class="sd"> &plusmn; 2.1</span></td><td class="c-lewm ours" data-col="Ours_LeWM">86.4<span class="sd"> &plusmn; 0.9</span></td><td class="c-ts" data-col="TS">81.6<span class="sd"> &plusmn; 4.0</span></td><td class="c-ts" data-col="AdaJEPA_TS">81.8<span class="sd"> &plusmn; 1.6</span></td><td class="c-ts shade ours" data-col="Ours_TS"><u>88.4</u><span class="sd"> &plusmn; 0.2</span></td></tr>
+<tr><th class="grp" scope="row">Out of range</th><td class="c-none" data-col="PLDM">58.9<span class="sd"> &plusmn; 2.6</span></td><td class="c-none" data-col="GCBC">75.9<span class="sd"> &plusmn; 2.8</span></td><td class="c-lewm" data-col="LeWM">62.7<span class="sd"> &plusmn; 3.2</span></td><td class="c-lewm" data-col="AdaJEPA_LeWM">71.3<span class="sd"> &plusmn; 1.0</span></td><td class="c-lewm" data-col="PhysiCalWorld"><u>80.0</u><span class="sd"> &plusmn; 2.5</span></td><td class="c-lewm shade ours" data-col="Ours_LeWM"><strong>82.6</strong><span class="sd"> &plusmn; 1.6</span></td><td class="c-ts" data-col="TS">69.9<span class="sd"> &plusmn; 4.9</span></td><td class="c-ts" data-col="AdaJEPA_TS">69.9<span class="sd"> &plusmn; 4.2</span></td><td class="c-ts shade ours" data-col="Ours_TS">77.7<span class="sd"> &plusmn; 2.5</span></td></tr>
+<tr><th class="grp" scope="row">Unseen dynamics</th><td class="c-none" data-col="PLDM">51.7<span class="sd"> &plusmn; 4.9</span></td><td class="c-none" data-col="GCBC">61.6<span class="sd"> &plusmn; 3.0</span></td><td class="c-lewm" data-col="LeWM">56.2<span class="sd"> &plusmn; 4.3</span></td><td class="c-lewm shade" data-col="AdaJEPA_LeWM"><strong>66.2</strong><span class="sd"> &plusmn; 0.5</span></td><td class="c-lewm" data-col="PhysiCalWorld">63.4<span class="sd"> &plusmn; 4.2</span></td><td class="c-lewm ours" data-col="Ours_LeWM">61.4<span class="sd"> &plusmn; 2.6</span></td><td class="c-ts" data-col="TS">60.4<span class="sd"> &plusmn; 4.9</span></td><td class="c-ts" data-col="AdaJEPA_TS">59.3<span class="sd"> &plusmn; 2.9</span></td><td class="c-ts shade ours" data-col="Ours_TS"><u>63.8</u><span class="sd"> &plusmn; 3.2</span></td></tr>
+<tr><th class="grp" scope="row">Combinations</th><td class="c-none" data-col="PLDM">58.4<span class="sd"> &plusmn; 4.2</span></td><td class="c-none" data-col="GCBC"><u>80.3</u><span class="sd"> &plusmn; 1.0</span></td><td class="c-lewm" data-col="LeWM">61.6<span class="sd"> &plusmn; 2.0</span></td><td class="c-lewm" data-col="AdaJEPA_LeWM">68.3<span class="sd"> &plusmn; 2.2</span></td><td class="c-lewm" data-col="PhysiCalWorld">74.1<span class="sd"> &plusmn; 1.8</span></td><td class="c-lewm shade ours" data-col="Ours_LeWM"><strong>80.4</strong><span class="sd"> &plusmn; 2.0</span></td><td class="c-ts" data-col="TS">67.1<span class="sd"> &plusmn; 3.9</span></td><td class="c-ts" data-col="AdaJEPA_TS">60.5<span class="sd"> &plusmn; 3.9</span></td><td class="c-ts shade ours" data-col="Ours_TS">70.1<span class="sd"> &plusmn; 0.2</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cap narrow"><b>Planning success (%) in changed worlds.</b> LeWM and temporal straightening (TS) backbones. Mean ± std over three 50-episode blocks. Best in bold, second best underlined, and the best within each backbone shaded. A dash marks a cell not measured, or (‡) a success below 3%. Three training seeds of our LeWM model on PushT vary by a std of at most 0.7 points per group (see the paper's appendix). Ours is significantly better in over 80% of paired comparisons (Holm-corrected McNemar).</p>
+<p class="t1-link"><a href="static/images/tab1_paper_8b445424.png" target="_blank" rel="noopener">View the table as in the paper</a></p>
+</div>
+<figure class="clip-wide" style="margin-top:40px"><div class="card"><video class="clip zoom" src="static/videos/results_chart.mp4" poster="static/images/results_chart_poster.jpg" muted loop playsinline preload="none"></video></div>
+<figcaption class="cap center">Planning success with the TS backbone in the four groups of each environment, without memory (fine-tuned backbone) and with memory (ours), 150 test episodes per condition.</figcaption></figure>
+<figure class="clip-wide" style="margin-top:40px"><div class="card"><video class="clip zoom" src="static/videos/memory_swap.mp4" poster="static/images/memory_swap_poster.jpg" muted loop playsinline preload="none"></video></div>
+<figcaption class="cap center">With the memory of another world of the same group, PushT success is up to 33.5 points lower than with its own memory, so the plans follow the world in which the memory was recorded.</figcaption></figure>
+</div>
+</section>
+
+<section id="video">
+<div class="wrap">
+<h2>Video</h2>
+<figure class="clip-wide" style="margin-top:0"><div class="card"><video src="static/videos/lememoire_video.mp4" poster="static/images/lememoire_video_poster.jpg" controls playsinline preload="none"></video></div>
+<figcaption class="cap center">Narrated video with subtitles.</figcaption></figure>
+</div>
+</section>
+
+<section id="bibtex">
+<div class="wrap narrow">
+<div class="bib-head"><h2>BibTeX</h2><button class="copy" type="button">Copy</button></div>
+<pre class="bib" id="bibtex">@article{lememoire2026,
+  title   = {LeM{\'e}moire: Memory-Conditioned {JEPA} World Models for Planning in Changing Worlds},
+  author  = {Pinon, Sadman Rakib and Orsini, Adamo and Jiang, Linlian and Chi, Zhixiang and Kingi, Jacob and Wang, Yang and Zuo, Xinxin},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p>
+This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+<br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+Commons Attribution-ShareAlike 4.0 International License</a>.
+</p>
+</div>
+</footer>
+</body>
+</html>
