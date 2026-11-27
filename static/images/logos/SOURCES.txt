@@ -1,15 +1,17 @@
 Institution logos on the page, in row order (user decision via aj-planner, 27 Nov 2026: use the public logos, academic and
 non-commercial use). Downloaded 27 Nov 2026 by tri-execute. sha256 prefixes are of the files in this folder.
 
-concordia.svg  (b724b1b7)  Concordia University logo (shield + "Concordia"), the logo in the header of www.concordia.ca, unchanged.
-  https://www.concordia.ca/etc/designs/concordia/clientlibs/img/logo-concordia.svg
-  Same mark as the compact logo on https://www.concordia.ca/brand/brand-standards/logo.html
+concordia_c.svg  (7b64ae58)  Concordia "C" mark supplied by the user (logos_user/concordia_C_user.png, 667x667, sha256 prefix
+  57b4bd3f, #922338 circle with a white C), redrawn as SVG: an exact circle plus the C traced with potrace (mean pixel difference
+  0.31/255 against the PNG). The wordmark "Concordia" next to it is page text in Inter 600, colour #922338 (user request, 27 Nov).
+  The earlier shield logo (www.concordia.ca header SVG, b724b1b7) is retired.
 
-mila_black_160.png  (190e487d)  Mila logo, black. Official PNG "Mila logo - Black (png)" listed on https://mila.quebec/en/media-resources:
-  https://mila.quebec/sites/default/files/media-library/image/4030/milalogowebnoirrgb.png  (6628x3681, sha256 prefix 45deb225)
-  Page file: whitespace trimmed and resized to height 160 px (ImageMagick convert -trim -resize x160 -strip). The original and the
-  white version (4031/milalogowebblancrgb.png, 1c6a2971) are kept outside the site in drafts/arxiv_release/logos_orig/.
-  The violet SVG in the mila.quebec header (sha256 89fc4145) is not used: the page palette has no violet.
+mila_purple.svg  (89fc4145)  Mila logo, colour (purple #662e7d), unchanged. The logo of the mila.quebec site header:
+  https://cdn.mila.quebec/sites/default/themes/mila_v1/logo.svg
+  Used unchanged at the user's request (27 Nov): Mila's original colour (one fill, #662E7D, on all 45 paths). The page palette
+  applies to the page design, not to partner logos. https://mila.quebec/en/media-resources offers only black and white PNGs:
+  4030/milalogowebnoirrgb.png 45deb225 and 4031/milalogowebblancrgb.png 1c6a2971, kept in drafts/arxiv_release/logos_orig/. The
+  video title card uses a 4x PNG rendered from this SVG (rsvg-convert, no edits), because the video renderer draws on a canvas.
 
 uoft.svg  (1046a461)  University of Toronto signature (crest + "UNIVERSITY OF TORONTO"), the logo in the header of www.utoronto.ca:
   https://www.utoronto.ca/themes/custom/bootstrap_uoft/logo.svg  (white, sha256 prefix f0d288b6)

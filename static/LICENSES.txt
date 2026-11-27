@@ -1,0 +1,13 @@
+Third-party assets on this page
+
+Inter typeface (static/fonts/inter-*.woff2): Copyright (c) 2016 The Inter Project Authors, SIL Open Font License 1.1
+  (static/fonts/OFL.txt). https://github.com/rsms/inter
+
+Icons in the link buttons:
+  - GitHub and video icons: Font Awesome Free 5.15.1 by Fonticons, Inc., CC BY 4.0. https://fontawesome.com/license/free
+  - arXiv icon: Academicons by James Walsh, SIL Open Font License 1.1. https://github.com/jpswalsh/academicons
+
+Institution logos: see static/images/logos/SOURCES.txt. The logos belong to their institutions.
+
+Page layout adapted from the Academic Project Page Template (https://github.com/eliahuhorwitz/Academic-project-page-template),
+CC BY-SA 4.0.
