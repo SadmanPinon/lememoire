@@ -3,6 +3,18 @@
   document.documentElement.classList.add('js');
   var HOLD_MS = 1000;
 
+  var host = function (v) { return v.parentNode.classList.contains('vwrap') ? v.parentNode.parentNode : v.parentNode; };
+  function wrapVideo(v) {
+    var w = document.createElement('span'); w.className = 'vwrap';
+    v.parentNode.insertBefore(w, v); w.appendChild(v);
+    var bg = function () { var p = v.getAttribute('poster'); w.style.backgroundImage = p ? 'url("' + p + '")' : 'none'; };
+    bg();
+    v.addEventListener('playing', function () { v.classList.add('ready'); });
+    v.addEventListener('waiting', function () { if (v.currentTime < 0.5) { v.classList.remove('ready'); } });
+    v.addEventListener('emptied', function () { v.classList.remove('ready'); bg(); });
+  }
+  document.querySelectorAll('video:not([controls])').forEach(wrapVideo);
+
   function Group(el) {
     this.el = el; this.all = Array.prototype.slice.call(el.querySelectorAll('video'));
     this.hold = el.dataset.hold !== undefined ? parseInt(el.dataset.hold, 10) : HOLD_MS;
@@ -16,7 +28,7 @@
     this.reset();
   }
   Group.prototype.badge = function (v, show) {
-    var b = v.parentNode.querySelector('.badge'); if (b) { b.classList.toggle('pending', !show); }
+    var b = host(v).querySelector('.badge'); if (b) { b.classList.toggle('pending', !show); }
   };
   Group.prototype.master = function () {
     var m = null; this.vids.forEach(function (v) { if (!m || (v.duration || 0) > (m.duration || 0)) { m = v; } }); return m;
@@ -53,6 +65,10 @@
   document.querySelectorAll('.sync-group').forEach(function (el) { var g = new Group(el); groups.push(g); byEl.set(el, g); });
   var singles = Array.prototype.slice.call(document.querySelectorAll('video.clip'));
   singles.forEach(function (v) { v.muted = true; v.loop = true; v.playsInline = true; });
+  singles.forEach(function (v) {
+    var seek = function () { if (v.dataset.seeked) { return; } v.dataset.seeked = '1'; if (v.duration > 2) { try { v.currentTime = v.duration - 1; } catch (e) {} } };
+    if (v.readyState >= 1) { seek(); } else { v.addEventListener('loadedmetadata', seek); }
+  });
 
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
