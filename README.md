@@ -6,7 +6,7 @@
 
 <sup>†</sup>Corresponding authors
 
-[Project Page](https://sadmanpinon.github.io/lememoire/) · arXiv (coming soon)
+[Project Page](https://sadmanpinon.github.io/lememoire/) · [arXiv](https://arxiv.org/abs/2611.38780)
 
 ### TODO List
 - [ ] Public code release.
